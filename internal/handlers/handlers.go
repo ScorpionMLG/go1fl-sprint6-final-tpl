@@ -11,7 +11,7 @@ import (
 
 // IndexHandler serves index.html for root path "/".
 func IndexHandler(w http.ResponseWriter, r *http.Request) {
-	http.ServeFile(w, r, "../index.html")
+	http.ServeFile(w, r, "index.html")
 }
 
 // UploadHandler processes file upload, converts Morse code to text or text to Morse code, and saves result to file with .txt extension.
@@ -26,7 +26,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer uploadedFile.Close()
-	b := make([]byte, 64)
+	b := make([]byte, 1024)
 	n, err := uploadedFile.Read(b)
 	if err != nil {
 		http.Error(w, "ошибка чтения файла", http.StatusInternalServerError)
